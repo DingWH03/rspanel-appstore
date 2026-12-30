@@ -11,7 +11,8 @@ signature: rspanel-store.sig
 signing:
   algorithm: ed25519
   key_id: official-2026
-  public_key: "base64:PENDING_OFFICIAL_RELEASE_KEY"
+  public_key: "MCowBQYDK2VwAyEA6wyDCeEgFm5hPLzTaOB7IKqxoA3BuJEy0KuktY4t2Io="
+  fingerprint: "sha256:692a1a739107fd67e15a23de3a5d978fe64e00af27ddca58ee53288f418c2c8b"
 categories:
   - web
   - database

@@ -101,11 +101,13 @@ def load_store(root: Path) -> dict:
         raise StoreError("rspanel-store.yaml: homepage must be https://")
     signing = store.get("signing")
     if signing is not None:
-        check_keys(signing, {"algorithm", "key_id", "public_key"}, "rspanel-store.yaml signing")
+        check_keys(signing, {"algorithm", "key_id", "public_key", "fingerprint"}, "rspanel-store.yaml signing")
         if signing.get("algorithm") != "ed25519":
             raise StoreError("rspanel-store.yaml: signing.algorithm must be ed25519")
         if not isinstance(signing.get("key_id"), str) or not signing["key_id"]:
             raise StoreError("rspanel-store.yaml: signing.key_id is required")
+        if "fingerprint" in signing and not re.match(r"^sha256:[0-9a-f]{64}$", str(signing["fingerprint"])):
+            raise StoreError("rspanel-store.yaml: signing.fingerprint must be sha256:<64 hex>")
     cats = store.get("categories")
     if not isinstance(cats, list) or not cats or len(cats) > 32 or len(set(cats)) != len(cats):
         raise StoreError("rspanel-store.yaml: categories must be a non-empty unique list")
@@ -438,6 +440,38 @@ def sig_path_for(root: Path, store: dict) -> Path:
     return root / store.get("signature", "rspanel-store.sig")
 
 
+def verify_ed25519(public_key_b64: str, data: bytes, signature: bytes) -> None:
+    import subprocess
+    import tempfile
+    try:
+        der = base64.b64decode(public_key_b64, validate=True)
+    except Exception as e:
+        raise StoreError("signing.public_key is not valid base64") from e
+    pub_fp = "sha256:" + hashlib.sha256(der).hexdigest()
+    body = base64.b64encode(der).decode("ascii")
+    lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+    pem = "-----BEGIN PUBLIC KEY-----\n" + "\n".join(lines) + "\n-----END PUBLIC KEY-----\n"
+    with tempfile.TemporaryDirectory(prefix="rspanel-sig-") as td:
+        tmp = Path(td)
+        (tmp / "pub.pem").write_text(pem, encoding="utf-8")
+        (tmp / "index.bin").write_bytes(data)
+        (tmp / "sig.bin").write_bytes(signature)
+        try:
+            proc = subprocess.run(
+                [
+                    "openssl", "pkeyutl", "-verify", "-pubin", "-inkey", str(tmp / "pub.pem"),
+                    "-rawin", "-in", str(tmp / "index.bin"), "-sigfile", str(tmp / "sig.bin"),
+                ],
+                capture_output=True,
+                text=True,
+            )
+        except FileNotFoundError as e:
+            raise StoreError("openssl is required to verify Ed25519 signatures") from e
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout).strip()
+            raise StoreError(f"signature verification failed for public key {pub_fp}: {detail}")
+
+
 def validate_signature_file(root: Path, store: dict, index_bytes: bytes) -> dict | None:
     sig_path = sig_path_for(root, store)
     if not sig_path.exists():
@@ -458,4 +492,15 @@ def validate_signature_file(root: Path, store: dict, index_bytes: bytes) -> dict
         raise StoreError("signature: invalid base64") from e
     if len(raw) != 64:
         raise StoreError("signature: Ed25519 signature must be 64 bytes")
+    signing = store.get("signing")
+    if not signing:
+        raise StoreError("signature exists but rspanel-store.yaml has no signing metadata")
+    pub = signing.get("public_key")
+    if not isinstance(pub, str) or not pub or pub.startswith("base64:PENDING"):
+        raise StoreError("signature exists but signing.public_key is not configured")
+    if sig.get("key_id") != signing.get("key_id") and sig.get("key_id") not in (signing.get("key_ids") or []):
+        raise StoreError("signature: key_id does not match rspanel-store.yaml signing metadata")
+    if signing.get("fingerprint") and sig.get("fingerprint") and sig["fingerprint"] != signing["fingerprint"]:
+        raise StoreError("signature: fingerprint does not match store metadata")
+    verify_ed25519(pub, index_bytes, raw)
     return sig

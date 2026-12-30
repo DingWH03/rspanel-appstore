@@ -45,6 +45,14 @@ templates/<app_id>/<version>/
 - Personal/company stores can use their own signing key (`pinned_key`), TOFU (trust on first use,
   confirmed by the administrator) or explicitly `allow_unsigned` (always warned).
 
+## Official signing key
+
+- `key_id`: `official-2026`
+- `fingerprint`: `sha256:692a1a739107fd67e15a23de3a5d978fe64e00af27ddca58ee53288f418c2c8b`
+
+The private key is kept out of this repository in a separate protected repository. Never commit
+private key material here. Forked/custom stores must use their own key or explicitly run unsigned.
+
 ## Local validation / index generation
 
 Requirements: Python 3.10+ and PyYAML (`pip install pyyaml`).

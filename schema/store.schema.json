@@ -21,7 +21,8 @@
       "properties": {
         "algorithm": { "const": "ed25519" },
         "key_id": { "type": "string", "minLength": 1, "maxLength": 64 },
-        "public_key": { "type": "string", "maxLength": 256 }
+        "public_key": { "type": "string", "maxLength": 512 },
+        "fingerprint": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
       }
     },
     "categories": {

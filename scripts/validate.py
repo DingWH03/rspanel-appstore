@@ -25,6 +25,8 @@ def main() -> int:
         if index_path.read_text(encoding="utf-8") != text:
             raise StoreError("index.json is out of date; run scripts/build-index.py")
         sig = validate_signature_file(root, store, index_path.read_bytes())
+        if sig is not None and store.get("signing", {}).get("fingerprint") and sig.get("fingerprint") != store["signing"]["fingerprint"]:
+            raise StoreError("signature file fingerprint does not match store fingerprint")
         if sig is None and args.require_signature:
             raise StoreError("rspanel-store.sig is required but missing")
         sig_note = f"signed ({sig['key_id']})" if sig else "unsigned (allowed for development/custom stores; official release must be signed)"
