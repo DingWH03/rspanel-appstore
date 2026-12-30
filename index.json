@@ -1,0 +1,101 @@
+{
+  "apps": [
+    {
+      "categories": [
+        "web"
+      ],
+      "id": "nginx-static",
+      "latest_version": "1.0.0",
+      "name": "Nginx Static Site",
+      "summary": "Serve a static website with Nginx",
+      "versions": [
+        {
+          "changelog": "templates/nginx-static/1.0.0/changelog.md",
+          "compose_sha256": "sha256:9bd887b530aaafcb0471876d3ed9c989c962ca0bdd47fce0d30e6a77f127d57f",
+          "compose_template": "templates/nginx-static/1.0.0/compose.yaml.tmpl",
+          "deprecated": false,
+          "files": {
+            "README.md": "sha256:7f285cf0c970e269b2fd63cbe9e8c90dd8d315349a892cabe05063efdafa1d20",
+            "changelog.md": "sha256:d4de368ebf92ad8def99b3346b303e0a590304cd9cf6f433c76767739c016f7b",
+            "compose.yaml.tmpl": "sha256:9bd887b530aaafcb0471876d3ed9c989c962ca0bdd47fce0d30e6a77f127d57f",
+            "icon.svg": "sha256:eb36f62470b680050c52bef910d11b8a4008bd7a6e792acddc03d03809c5e70e",
+            "manifest.yaml": "sha256:0ebcc5b4c0b2709130395ce0dcc43794586d2ae0bdd33889ad41584be5f2ae37"
+          },
+          "icon": "templates/nginx-static/1.0.0/icon.svg",
+          "manifest": "templates/nginx-static/1.0.0/manifest.yaml",
+          "manifest_sha256": "sha256:0ebcc5b4c0b2709130395ce0dcc43794586d2ae0bdd33889ad41584be5f2ae37",
+          "min_rspanel_version": "0.1.0",
+          "published_at": "2026-12-30T00:00:00Z",
+          "readme": "templates/nginx-static/1.0.0/README.md",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "database"
+      ],
+      "id": "postgres",
+      "latest_version": "1.0.0",
+      "name": "PostgreSQL",
+      "summary": "PostgreSQL relational database",
+      "versions": [
+        {
+          "changelog": "templates/postgres/1.0.0/changelog.md",
+          "compose_sha256": "sha256:2c7b40a67e6a85f47ecc4fa3c00fd878ff34e8c75ed546fdb027c50b8bc5b9e6",
+          "compose_template": "templates/postgres/1.0.0/compose.yaml.tmpl",
+          "deprecated": false,
+          "files": {
+            "README.md": "sha256:29a4795691f0356aeae3be48e3f817c17a57d819e988327f400198a08ddc3155",
+            "changelog.md": "sha256:d4de368ebf92ad8def99b3346b303e0a590304cd9cf6f433c76767739c016f7b",
+            "compose.yaml.tmpl": "sha256:2c7b40a67e6a85f47ecc4fa3c00fd878ff34e8c75ed546fdb027c50b8bc5b9e6",
+            "icon.svg": "sha256:f920b5f61a72ada2ac7e2c49f681665421c648f132611eac3f9066a97c4a149f",
+            "manifest.yaml": "sha256:58a28a787bf5cf45a41423630eea05710c005a88fcdff1402205239586e093ca"
+          },
+          "icon": "templates/postgres/1.0.0/icon.svg",
+          "manifest": "templates/postgres/1.0.0/manifest.yaml",
+          "manifest_sha256": "sha256:58a28a787bf5cf45a41423630eea05710c005a88fcdff1402205239586e093ca",
+          "min_rspanel_version": "0.1.0",
+          "published_at": "2026-12-30T00:00:00Z",
+          "readme": "templates/postgres/1.0.0/README.md",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cache",
+        "database"
+      ],
+      "id": "redis",
+      "latest_version": "1.0.0",
+      "name": "Redis",
+      "summary": "In-memory key-value cache",
+      "versions": [
+        {
+          "changelog": "templates/redis/1.0.0/changelog.md",
+          "compose_sha256": "sha256:c74961c4b5aa3aafc7a9858027d2280bc5be0bc7c7099d35d9d9422ac62ff500",
+          "compose_template": "templates/redis/1.0.0/compose.yaml.tmpl",
+          "deprecated": false,
+          "files": {
+            "README.md": "sha256:7d21f3417767ffa8c52cb8bf917b93f57d04c9606fdcf69e62fe001e3aea87aa",
+            "changelog.md": "sha256:d4de368ebf92ad8def99b3346b303e0a590304cd9cf6f433c76767739c016f7b",
+            "compose.yaml.tmpl": "sha256:c74961c4b5aa3aafc7a9858027d2280bc5be0bc7c7099d35d9d9422ac62ff500",
+            "icon.svg": "sha256:a41240529f863733c3d9a2f46c775e07922dd0578e93cb3b9498bd285b835ad1",
+            "manifest.yaml": "sha256:a841d3989b440f320d7399a6155587dbd163e932249711c05c6bc3d199149f34"
+          },
+          "icon": "templates/redis/1.0.0/icon.svg",
+          "manifest": "templates/redis/1.0.0/manifest.yaml",
+          "manifest_sha256": "sha256:a841d3989b440f320d7399a6155587dbd163e932249711c05c6bc3d199149f34",
+          "min_rspanel_version": "0.1.0",
+          "published_at": "2026-12-30T00:00:00Z",
+          "readme": "templates/redis/1.0.0/README.md",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z",
+  "schema_version": 1,
+  "store_id": "official"
+}

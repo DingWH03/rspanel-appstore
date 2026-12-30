@@ -1,0 +1,31 @@
+schema_version: 1
+id: nginx-static
+name: Nginx Static Site
+version: 1.0.0
+summary: Serve a static website with Nginx
+description: Lightweight Nginx static web server backed by a managed named volume.
+published_at: "2026-12-30T00:00:00Z"
+categories: [web]
+maintainer: RsPanel
+license: MIT
+min_rspanel_version: "0.1.0"
+icon: icon.svg
+readme: README.md
+changelog: changelog.md
+variables:
+  - key: port
+    label: HTTP Port
+    description: Host port mapped to container port 80
+    type: port
+    default: 8080
+    required: true
+compose:
+  template: compose.yaml.tmpl
+  primary_service: web
+healthcheck:
+  type: container_state
+  service: web
+  timeout_secs: 60
+links:
+  - title: Nginx Documentation
+    url: https://nginx.org/en/docs/

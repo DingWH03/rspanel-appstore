@@ -1,0 +1,44 @@
+schema_version: 1
+id: redis
+name: Redis
+version: 1.0.0
+summary: In-memory key-value cache
+description: Lightweight Redis cache with generated password and persistent data volume.
+published_at: "2026-12-30T00:00:00Z"
+categories: [cache, database]
+maintainer: RsPanel
+license: BSD-3-Clause
+min_rspanel_version: "0.1.0"
+icon: icon.svg
+readme: README.md
+changelog: changelog.md
+variables:
+  - key: port
+    label: Host Port
+    description: Host port mapped to Redis port 6379
+    type: port
+    default: 6379
+    required: true
+  - key: password
+    label: Redis Password
+    description: Password injected through a protected environment file
+    type: secret
+    required: true
+    generate: true
+    min_length: 16
+  - key: maxmemory
+    label: Max Memory
+    description: Redis maxmemory setting (for example 256mb)
+    type: string
+    default: "256mb"
+    pattern: "^[0-9]+(mb|gb)$"
+compose:
+  template: compose.yaml.tmpl
+  primary_service: redis
+healthcheck:
+  type: container_state
+  service: redis
+  timeout_secs: 60
+links:
+  - title: Redis Documentation
+    url: https://redis.io/docs/

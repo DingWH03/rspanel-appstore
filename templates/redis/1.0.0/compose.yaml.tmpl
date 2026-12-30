@@ -1,0 +1,14 @@
+services:
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    ports:
+      - "{{ port }}:6379"
+    environment:
+      REDIS_PASSWORD: "{{ password }}"
+      REDIS_MAXMEMORY: "{{ maxmemory }}"
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --maxmemory \"$$REDIS_MAXMEMORY\" --appendonly yes"]
+    volumes:
+      - "data:/data"
+volumes:
+  data: {}

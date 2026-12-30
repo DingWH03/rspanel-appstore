@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Redis">
+  <rect width="64" height="64" rx="12" fill="#b91c1c"/>
+  <path d="M14 22l18-8 18 8-18 8z" fill="#fee2e2"/>
+  <path d="M14 30l18 8 18-8v6l-18 8-18-8z" fill="#fecaca"/>
+  <path d="M14 40l18 8 18-8v5l-18 8-18-8z" fill="#fca5a5"/>
+</svg>

@@ -1,0 +1,24 @@
+schema_version: 1
+store_id: official
+name: RsPanel Official App Store
+description: Declarative Compose app templates maintained by the RsPanel project.
+maintainer: RsPanel
+homepage: https://github.com/DingWH03/rspanel-appstore
+index: index.json
+signature: rspanel-store.sig
+# Official release signing metadata. The real public key/fingerprint is pinned in RsPanel
+# releases; keep the private key outside this repository (CI protected secret/offline signing).
+signing:
+  algorithm: ed25519
+  key_id: official-2026
+  public_key: "base64:PENDING_OFFICIAL_RELEASE_KEY"
+categories:
+  - web
+  - database
+  - cache
+  - tools
+limits:
+  max_apps: 500
+  max_versions_per_app: 100
+  max_file_bytes: 524288
+  max_template_bytes: 5242880

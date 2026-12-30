@@ -1,0 +1,49 @@
+schema_version: 1
+id: postgres
+name: PostgreSQL
+version: 1.0.0
+summary: PostgreSQL relational database
+description: PostgreSQL 16 database with generated password and persistent managed volume.
+published_at: "2026-12-30T00:00:00Z"
+categories: [database]
+maintainer: RsPanel
+license: PostgreSQL
+min_rspanel_version: "0.1.0"
+icon: icon.svg
+readme: README.md
+changelog: changelog.md
+variables:
+  - key: port
+    label: Host Port
+    description: Host port mapped to PostgreSQL port 5432
+    type: port
+    default: 5432
+    required: true
+  - key: database
+    label: Database Name
+    type: string
+    default: "app"
+    required: true
+    pattern: "^[a-z][a-z0-9_]{1,40}$"
+  - key: username
+    label: Database User
+    type: string
+    default: "postgres"
+    required: true
+    pattern: "^[a-z][a-z0-9_]{1,40}$"
+  - key: password
+    label: Database Password
+    type: secret
+    required: true
+    generate: true
+    min_length: 16
+compose:
+  template: compose.yaml.tmpl
+  primary_service: postgres
+healthcheck:
+  type: container_state
+  service: postgres
+  timeout_secs: 120
+links:
+  - title: PostgreSQL Documentation
+    url: https://www.postgresql.org/docs/

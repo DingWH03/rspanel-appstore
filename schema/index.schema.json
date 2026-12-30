@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rspanel.dev/schemas/app-store/index.schema.json",
+  "title": "index.json",
+  "type": "object",
+  "required": ["schema_version", "store_id", "generated_at", "apps"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "store_id": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "summary", "categories", "latest_version", "versions"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "summary": { "type": "string" },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "latest_version": { "type": "string" },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["version", "min_rspanel_version", "manifest", "compose_template", "files", "manifest_sha256", "compose_sha256", "deprecated"],
+              "properties": {
+                "version": { "type": "string" },
+                "published_at": { "type": "string", "format": "date-time" },
+                "min_rspanel_version": { "type": "string" },
+                "manifest": { "type": "string" },
+                "compose_template": { "type": "string" },
+                "readme": { "type": "string" },
+                "icon": { "type": "string" },
+                "changelog": { "type": "string" },
+                "files": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" } },
+                "manifest_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+                "compose_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+                "deprecated": { "type": "boolean" },
+                "deprecation_reason": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
